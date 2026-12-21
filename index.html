@@ -1,59 +1,1112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore the portfolio, development projects, and open-source work of Likith Gowda.">
-    <link rel="canonical" href="https://likith007.github.io/">
-    <title>Likith Gowda - Portfolio</title>
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Likith Gowda - Portfolio">
-    <meta property="og:description" content="Explore the portfolio, development projects, and open-source work of Likith Gowda.">
-    <meta property="og:url" content="https://likith007.github.io/">
-    <meta property="og:image" content="https://likith007.github.io/avatar.jpg">
-    <meta property="og:site_name" content="Likith Gowda">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Likith Gowda - Portfolio">
-    <meta name="twitter:description" content="Explore the portfolio, development projects, and open-source work of Likith Gowda.">
-    <meta name="twitter:image" content="https://likith007.github.io/avatar.jpg">
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-        }
-        .hero {
-            text-align: center;
-            padding: 2rem;
-            background: #f8f9fa;
-        }
-        .hero img {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #58a6ff;
-            margin-bottom: 1rem;
-        }
-        h1 {
-            margin: 0;
-            font-size: 2rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Likith Gowda — Android Developer &amp; Open-Source Builder</title>
+  <meta name="description" content="Portfolio of Likith Gowda (likith007) — Android developer building privacy-first Xposed/LSPosed modules, OBD-II automotive diagnostics and local-first Kotlin apps.">
+  <meta name="author" content="Likith Gowda">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#04070f">
+  <link rel="canonical" href="https://likith007.github.io/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Likith Gowda — Android Developer &amp; Open-Source Builder">
+  <meta property="og:description" content="Privacy-first Xposed/LSPosed modules, OBD-II automotive diagnostics and local-first Kotlin apps by Likith Gowda (likith007).">
+  <meta property="og:url" content="https://likith007.github.io/">
+  <meta property="og:image" content="https://likith007.github.io/assets/img/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Likith Gowda — Android systems, engineered for the road ahead.">
+  <meta property="og:site_name" content="Likith Gowda">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Likith Gowda — Android Developer &amp; Open-Source Builder">
+  <meta name="twitter:description" content="Privacy-first Xposed/LSPosed modules, OBD-II automotive diagnostics and local-first Kotlin apps by Likith Gowda (likith007).">
+  <meta name="twitter:image" content="https://likith007.github.io/assets/img/og-cover.jpg">
+  <meta name="twitter:image:alt" content="Likith Gowda — Android systems, engineered for the road ahead.">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Fonts: self-hosted variable fonts, latin subset -->
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('lg-theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Likith Gowda",
+    "alternateName": "likith007",
+    "url": "https://likith007.github.io/",
+    "image": "https://likith007.github.io/avatar.jpg",
+    "jobTitle": "Android Developer",
+    "description": "Android developer building privacy-first Xposed/LSPosed modules, OBD-II automotive telemetry and local-first Kotlin apps.",
+    "sameAs": ["https://github.com/likith007"],
+    "knowsAbout": ["Android development", "Kotlin", "Jetpack Compose", "Xposed/LSPosed", "OBD-II diagnostics", "Automotive software"]
+  }
+  </script>
 </head>
 <body>
-    <div class="hero">
-        <img src="avatar.jpg" alt="Likith Gowda (likith007)" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #58a6ff;margin-bottom:1rem;">
-        <h1>Likith Gowda</h1>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
+  <header class="site-header" data-header>
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Likith Gowda — back to top">
+        <svg class="brand__mark" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2f7dff"/>
+              <stop offset="1" stop-color="#35e0ff"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15.5" fill="url(#brand-grad)"/>
+          <path d="M21 15h9.5v24.5H45V49H21z" fill="#040e1e"/>
+          <rect x="45" y="15" width="4" height="13" rx="2" fill="#040e1e"/>
+        </svg>
+        <span class="brand__text">
+          <strong>Likith Gowda</strong>
+          <span>Android Developer</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="primary-nav__list">
+          <li><a class="nav-link" href="#about" data-nav-link>About</a></li>
+          <li><a class="nav-link" href="#work" data-nav-link>Work</a></li>
+          <li><a class="nav-link" href="#repositories" data-nav-link>Repositories</a></li>
+          <li><a class="nav-link" href="#stack" data-nav-link>Stack</a></li>
+          <li><a class="nav-link" href="#journey" data-nav-link>Journey</a></li>
+          <li><a class="nav-link" href="#contact" data-nav-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon icon--moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a.6.6 0 0 0-.8-.7 9.6 9.6 0 1 0 12.2 12.2.6.6 0 0 0-.7-.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon icon--sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 2.5v2.3M12 19.2v2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="icon-btn header__github" href="https://github.com/likith007" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in new tab)" title="GitHub profile">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">
+            <path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" fill="currentColor"/>
+          </svg>
+        </a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+          <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
     </div>
-    
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Likith Gowda",
-        "url": "https://likith007.github.io/",
-        "image": "https://likith007.github.io/avatar.jpg"
-    }
-    </script>
+
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+      <nav class="container mobile-menu__inner" aria-label="Mobile">
+        <ul class="mobile-menu__list">
+          <li><a class="mobile-nav-link" href="#about" data-mobile-link><span>01</span>About</a></li>
+          <li><a class="mobile-nav-link" href="#work" data-mobile-link><span>02</span>Selected work</a></li>
+          <li><a class="mobile-nav-link" href="#repositories" data-mobile-link><span>03</span>Repositories</a></li>
+          <li><a class="mobile-nav-link" href="#stack" data-mobile-link><span>04</span>Stack &amp; expertise</a></li>
+          <li><a class="mobile-nav-link" href="#journey" data-mobile-link><span>05</span>Journey</a></li>
+          <li><a class="mobile-nav-link" href="#contact" data-mobile-link><span>06</span>Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="https://github.com/likith007" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" fill="currentColor"/></svg>
+          GitHub profile
+          <span class="sr-only">(opens in new tab)</span>
+        </a>
+        <p class="mobile-menu__note">Android systems · Automotive software · Open source</p>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="orb orb--blue"></div>
+        <div class="orb orb--cyan"></div>
+        <div class="orb orb--deep"></div>
+        <div class="hero__horizon"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow" data-reveal>
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Likith Gowda · Android Developer
+          </p>
+          <h1 class="hero__title" id="hero-title" data-reveal style="--reveal-delay: 60ms">
+            <span class="hero__line">Android systems,</span>
+            <span class="hero__line">engineered for</span>
+            <span class="hero__line">the <span class="text-gradient">road ahead.</span></span>
+          </h1>
+          <p class="hero__lead" data-reveal style="--reveal-delay: 120ms">
+            I'm Likith Gowda — an Android developer building privacy-first Xposed/LSPosed modules,
+            OBD-II telemetry tools and custom head-unit software in Kotlin.
+          </p>
+          <div class="hero__actions" data-reveal style="--reveal-delay: 180ms">
+            <a class="btn btn--primary" href="#work">
+              Explore selected work
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M12 4.5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/likith007" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" fill="currentColor"/></svg>
+              GitHub profile
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+          </div>
+          <ul class="hero__focus" aria-label="Areas of focus" data-reveal style="--reveal-delay: 240ms">
+            <li>Android systems</li>
+            <li>Automotive OBD-II</li>
+            <li>Privacy modules</li>
+            <li>Local-first apps</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" data-reveal style="--reveal-delay: 160ms">
+          <svg class="portrait__ring" viewBox="0 0 560 560" aria-hidden="true" focusable="false">
+            <circle cx="280" cy="280" r="250" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/>
+            <circle cx="280" cy="280" r="272" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 10"/>
+            <path d="M280 8a272 272 0 0 1 192.3 79.7" fill="none" stroke="url(#ring-grad)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M280 552a272 272 0 0 1-192.3-79.7" fill="none" stroke="url(#ring-grad)" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d8bff"/>
+                <stop offset="1" stop-color="#38e1ff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <figure class="portrait">
+            <div class="portrait__frame">
+              <img class="portrait__img"
+                   src="assets/img/avatar-960.jpg"
+                   srcset="assets/img/avatar-640.jpg 640w, assets/img/avatar-960.jpg 960w, assets/img/avatar-1280.jpg 1280w, avatar.jpg 2152w"
+                   sizes="(max-width: 980px) min(84vw, 400px), 420px"
+                   width="960" height="960"
+                   alt="Black-and-white portrait of Likith Gowda wearing glasses, photographed outdoors"
+                   fetchpriority="high" decoding="async">
+              <span class="portrait__veil" aria-hidden="true"></span>
+              <span class="portrait__tag portrait__tag--top">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                Open-source Android
+              </span>
+              <a class="portrait__tag portrait__tag--bottom" href="https://github.com/likith007" target="_blank" rel="noopener noreferrer" aria-label="likith007 on GitHub (opens in new tab)">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" fill="currentColor"/></svg>
+                <span>likith007</span>
+              </a>
+            </div>
+          </figure>
+          <div class="hero__hud" aria-hidden="true">
+            <span class="hero__hud-label">Focus</span>
+            <span class="hero__hud-value">Systems-level Android</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to the About section">
+        <span>Scroll</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============================================================ ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="about__intro" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">01</span> About</p>
+          <h2 class="section-title" id="about-title">Close to the platform.<br>Built for real use.</h2>
+          <p class="about__lead">
+            I'm Likith Gowda, an Android developer on GitHub as
+            <a class="text-link" href="https://github.com/likith007" target="_blank" rel="noopener noreferrer">likith007<span class="sr-only"> (opens in new tab)</span></a>.
+            My work sits where the operating system, the vehicle and the user meet.
+          </p>
+          <p>
+            Most of what I ship is written in Kotlin: Xposed/LSPosed modules that mask device identity
+            without network access, OBD-II apps that talk to ELM327 adapters over Bluetooth, BLE, Wi-Fi
+            and USB, and launchers tuned for the constraints of embedded head units. I also build
+            offline-first utilities with Jetpack Compose and Room, where the data stays on the device.
+          </p>
+          <p>
+            I care about privacy by default, interfaces that respect the hardware they run on, and
+            code that can be understood, tested and maintained.
+          </p>
+        </div>
+
+        <ul class="focus-list" aria-label="Areas of engineering focus">
+          <li class="focus-card" data-reveal>
+            <span class="focus-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M12 3 4.5 6v5.3c0 4.5 3.1 7.9 7.5 9.7 4.4-1.8 7.5-5.2 7.5-9.7V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.1 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h3>System &amp; privacy engineering</h3>
+              <p>Xposed/LSPosed modules with hardware-consistent device presets, checksum validation and zero INTERNET permission.</p>
+            </div>
+          </li>
+          <li class="focus-card" data-reveal style="--reveal-delay: 80ms">
+            <span class="focus-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M4.2 16.5a8.5 8.5 0 1 1 15.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m12 13.2 3.8-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/><path d="M4 20h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h3>Automotive software</h3>
+              <p>OBD-II diagnostics across Bluetooth, BLE, Wi-Fi and USB, plus a launcher built for Allwinner K2501 head units.</p>
+            </div>
+          </li>
+          <li class="focus-card" data-reveal style="--reveal-delay: 160ms">
+            <span class="focus-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><rect x="6.5" y="3" width="13.5" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="12" width="13.5" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 7.5h6.5M7.5 16.5H14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <div>
+              <h3>Local-first apps</h3>
+              <p>Jetpack Compose and Room apps for ledgers, reminders and everyday workflows — offline-capable by design.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================ WORK -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">02</span> Selected work</p>
+          <h2 class="section-title" id="work-title">Built for real hardware,<br>not just a demo.</h2>
+          <p class="section-lead">
+            Three open-source Android projects: a head-unit launcher, an OBD-II diagnostics suite
+            and a device-privacy module. Every feature below is taken from the repositories themselves.
+          </p>
+        </header>
+
+        <div class="projects">
+          <!-- VOLT Launcher -->
+          <article class="project" aria-labelledby="project-launcher-title" data-reveal>
+            <div class="project__visual">
+              <svg class="project__art" viewBox="0 0 560 360" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="vl-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0a1730"/><stop offset=".55" stop-color="#071021"/><stop offset="1" stop-color="#0c1f3d"/>
+                  </linearGradient>
+                  <linearGradient id="vl-accent" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#38e1ff"/>
+                  </linearGradient>
+                  <radialGradient id="vl-glow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#3d8bff" stop-opacity=".36"/><stop offset="1" stop-color="#3d8bff" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="560" height="360" fill="url(#vl-bg)"/>
+                <circle cx="430" cy="170" r="200" fill="url(#vl-glow)"/>
+                <g stroke="#7fb2ff" stroke-opacity=".07" stroke-width="1">
+                  <path d="M0 300h560M0 322h560M0 346h560"/>
+                </g>
+                <text x="28" y="40" font-size="21" font-weight="600" fill="#f2f6ff">VOLT</text>
+                <text x="90" y="40" class="t-mono" font-size="9.5" fill="#8fa6cc">LAUNCHER · MIDNIGHT EV</text>
+                <text x="532" y="40" text-anchor="end" class="t-mono" font-size="9.5" fill="#8fa6cc">K2501 · 1024×600</text>
+                <path d="M28 52h504" stroke="#9fc0ff" stroke-opacity=".14"/>
+                <text x="28" y="128" font-size="70" font-weight="600" letter-spacing="-2" fill="#f4f7ff">10:24</text>
+                <text x="30" y="150" class="t-mono" font-size="9.5" fill="#8fa6cc">ANDROID 10 · 32-BIT · LANDSCAPE</text>
+                <g transform="translate(430 162)">
+                  <circle r="72" fill="#0b1730" fill-opacity=".72" stroke="#9fc0ff" stroke-opacity=".16"/>
+                  <circle r="58" fill="none" stroke="#1b2c4f" stroke-width="8" stroke-linecap="round" stroke-dasharray="273 365" transform="rotate(135)"/>
+                  <circle r="58" fill="none" stroke="url(#vl-accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="128 365" transform="rotate(135)"/>
+                  <text y="6" text-anchor="middle" font-size="34" font-weight="600" fill="#f4f7ff">42</text>
+                  <text y="24" text-anchor="middle" class="t-mono" font-size="8.5" fill="#8fa6cc">KM/H</text>
+                </g>
+                <g>
+                  <rect x="28" y="176" width="262" height="92" rx="16" fill="#0c1a34" fill-opacity=".82" stroke="#9fc0ff" stroke-opacity=".18"/>
+                  <text x="46" y="199" class="t-mono" font-size="8.5" fill="#7fd9ff">MEDIA SESSION</text>
+                  <text x="46" y="222" font-size="17" font-weight="600" fill="#f2f6ff">Night Drive</text>
+                  <text x="46" y="240" font-size="11" fill="#8fa6cc">Now playing · head-unit session</text>
+                  <g fill="url(#vl-accent)">
+                    <rect x="206" y="214" width="4" height="14" rx="2"/><rect x="214" y="206" width="4" height="30" rx="2"/><rect x="222" y="210" width="4" height="22" rx="2"/><rect x="230" y="200" width="4" height="42" rx="2"/><rect x="238" y="208" width="4" height="26" rx="2"/><rect x="246" y="204" width="4" height="34" rx="2"/><rect x="254" y="212" width="4" height="18" rx="2"/><rect x="262" y="207" width="4" height="28" rx="2"/>
+                  </g>
+                  <rect x="46" y="252" width="226" height="3" rx="1.5" fill="#9fc0ff" fill-opacity=".16"/>
+                  <rect x="46" y="252" width="132" height="3" rx="1.5" fill="url(#vl-accent)"/>
+                </g>
+                <g>
+                  <rect x="28" y="290" width="504" height="44" rx="14" fill="#0c1a34" fill-opacity=".8" stroke="#9fc0ff" stroke-opacity=".18"/>
+                  <rect x="36" y="298" width="88" height="28" rx="9" fill="#3d8bff" fill-opacity=".18" stroke="#38e1ff" stroke-opacity=".5"/>
+                  <text x="80" y="316" text-anchor="middle" class="t-mono" font-size="8.5" fill="#bfe9ff">NAVIGATION</text>
+                  <text x="190" y="316" text-anchor="middle" class="t-mono" font-size="8.5" fill="#8fa6cc">MEDIA</text>
+                  <text x="290" y="316" text-anchor="middle" class="t-mono" font-size="8.5" fill="#8fa6cc">APPS</text>
+                  <text x="390" y="316" text-anchor="middle" class="t-mono" font-size="8.5" fill="#8fa6cc">VEHICLE</text>
+                  <text x="490" y="316" text-anchor="middle" class="t-mono" font-size="8.5" fill="#8fa6cc">SETTINGS</text>
+                </g>
+              </svg>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">01</span>
+                <span class="project__category">Automotive head-unit launcher</span>
+              </div>
+              <h3 class="project__title" id="project-launcher-title">VOLT Launcher</h3>
+              <p class="project__desc">
+                A premium automotive launcher engineered specifically for Allwinner K2501 head units —
+                Android 10, 32-bit, 1024 × 600 landscape. Kotlin and native Android Views drive a
+                Midnight EV cockpit with seven named themes, custom Canvas components and real system
+                integrations.
+              </p>
+              <ul class="project__features">
+                <li>Seven named themes plus a custom accent colour</li>
+                <li>Real Android media-session control and GPS status display</li>
+                <li>Navigation handoff, searchable app drawer and custom Canvas gauges</li>
+              </ul>
+              <ul class="project__tags" aria-label="Technologies used in VOLT Launcher">
+                <li>Kotlin</li>
+                <li>Native Views</li>
+                <li>Canvas</li>
+                <li>Android 10</li>
+                <li>Allwinner K2501</li>
+                <li>Automotive HMI</li>
+              </ul>
+              <div class="project__actions">
+                <a class="btn btn--primary btn--sm" href="https://github.com/likith007/volt-launcher" target="_blank" rel="noopener noreferrer">
+                  Repository
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/likith007/volt-launcher/releases/latest" target="_blank" rel="noopener noreferrer">
+                  Latest release
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- VOLT AutoScan -->
+          <article class="project project--flip" aria-labelledby="project-autoscan-title" data-reveal>
+            <div class="project__visual">
+              <svg class="project__art" viewBox="0 0 560 360" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="as-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#071226"/><stop offset=".6" stop-color="#08162b"/><stop offset="1" stop-color="#0a1e3a"/>
+                  </linearGradient>
+                  <linearGradient id="as-accent" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#38e1ff"/>
+                  </linearGradient>
+                  <radialGradient id="as-glow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#38e1ff" stop-opacity=".26"/><stop offset="1" stop-color="#38e1ff" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="560" height="360" fill="url(#as-bg)"/>
+                <circle cx="180" cy="200" r="220" fill="url(#as-glow)"/>
+                <circle cx="33" cy="36" r="4" fill="#38e1ff"/>
+                <text x="46" y="40" font-size="14" font-weight="600" letter-spacing="1.2" fill="#f2f6ff">VOLT AUTOSCAN</text>
+                <rect x="440" y="24" width="92" height="24" rx="12" fill="#0f2a3d" stroke="#38e1ff" stroke-opacity=".4"/>
+                <circle cx="454" cy="36" r="3" fill="#3ddc97"/>
+                <text x="464" y="39.5" class="t-mono" font-size="8.5" fill="#bfe9ff">OBD-II · LIVE</text>
+                <path d="M28 54h504" stroke="#9fc0ff" stroke-opacity=".14"/>
+                <g transform="translate(186 196)">
+                  <circle r="112" fill="#08142a" fill-opacity=".6" stroke="#9fc0ff" stroke-opacity=".12"/>
+                  <circle r="92" fill="none" stroke="#16284a" stroke-width="11" stroke-linecap="round" stroke-dasharray="434 578" transform="rotate(135)"/>
+                  <circle r="92" fill="none" stroke="url(#as-accent)" stroke-width="11" stroke-linecap="round" stroke-dasharray="312 578" transform="rotate(135)"/>
+                  <text y="-4" text-anchor="middle" font-size="64" font-weight="600" letter-spacing="-2" fill="#f4f7ff">62</text>
+                  <text y="16" text-anchor="middle" class="t-mono" font-size="9" fill="#8fa6cc">KM/H · SPEED</text>
+                </g>
+                <g>
+                  <rect x="330" y="74" width="202" height="62" rx="14" fill="#0b1a33" fill-opacity=".85" stroke="#9fc0ff" stroke-opacity=".16"/>
+                  <text x="348" y="96" class="t-mono" font-size="8.5" fill="#8fa6cc">ENGINE RPM</text>
+                  <text x="514" y="98" text-anchor="end" font-size="20" font-weight="600" fill="#f2f6ff">2,480</text>
+                  <g fill="url(#as-accent)">
+                    <rect x="348" y="112" width="5" height="8" rx="1.5"/><rect x="357" y="108" width="5" height="12" rx="1.5"/><rect x="366" y="110" width="5" height="10" rx="1.5"/><rect x="375" y="104" width="5" height="16" rx="1.5"/><rect x="384" y="107" width="5" height="13" rx="1.5"/><rect x="393" y="102" width="5" height="18" rx="1.5"/><rect x="402" y="106" width="5" height="14" rx="1.5"/><rect x="411" y="100" width="5" height="20" rx="1.5"/><rect x="420" y="105" width="5" height="15" rx="1.5"/><rect x="429" y="103" width="5" height="17" rx="1.5"/><rect x="438" y="108" width="5" height="12" rx="1.5"/><rect x="447" y="104" width="5" height="16" rx="1.5"/><rect x="456" y="106" width="5" height="14" rx="1.5"/><rect x="465" y="101" width="5" height="19" rx="1.5"/><rect x="474" y="107" width="5" height="13" rx="1.5"/><rect x="483" y="103" width="5" height="17" rx="1.5"/>
+                  </g>
+                  <rect x="330" y="148" width="202" height="54" rx="14" fill="#0b1a33" fill-opacity=".85" stroke="#9fc0ff" stroke-opacity=".16"/>
+                  <text x="348" y="170" class="t-mono" font-size="8.5" fill="#8fa6cc">COOLANT</text>
+                  <text x="514" y="171" text-anchor="end" font-size="19" font-weight="600" fill="#f2f6ff">86°C</text>
+                  <rect x="348" y="184" width="166" height="4" rx="2" fill="#9fc0ff" fill-opacity=".14"/>
+                  <rect x="348" y="184" width="112" height="4" rx="2" fill="url(#as-accent)"/>
+                  <rect x="330" y="214" width="202" height="54" rx="14" fill="#0b1a33" fill-opacity=".85" stroke="#9fc0ff" stroke-opacity=".16"/>
+                  <text x="348" y="236" class="t-mono" font-size="8.5" fill="#8fa6cc">FUEL TRIM</text>
+                  <text x="514" y="237" text-anchor="end" font-size="19" font-weight="600" fill="#f2f6ff">−1.2%</text>
+                  <rect x="348" y="250" width="166" height="4" rx="2" fill="#9fc0ff" fill-opacity=".14"/>
+                  <rect x="348" y="250" width="58" height="4" rx="2" fill="url(#as-accent)"/>
+                  <rect x="330" y="280" width="202" height="46" rx="14" fill="#0d2330" stroke="#3ddc97" stroke-opacity=".35"/>
+                  <circle cx="350" cy="303" r="4" fill="#3ddc97"/>
+                  <text x="362" y="306.5" class="t-mono" font-size="9" fill="#c8f7e3">DTC · NO FAULT CODES</text>
+                </g>
+                <text x="28" y="342" class="t-mono" font-size="9" fill="#7f96bd">ELM327 · BLUETOOTH · BLE · WI-FI · USB</text>
+              </svg>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">02</span>
+                <span class="project__category">OBD-II diagnostics &amp; telemetry</span>
+              </div>
+              <h3 class="project__title" id="project-autoscan-title">VOLT AutoScan</h3>
+              <p class="project__desc">
+                An open-source OBD-II scanner and vehicle diagnostics app for ELM327 adapters. It
+                streams live telemetry, tracks fuel economy and trips, reads and clears diagnostic
+                trouble codes, and keeps everything local — no accounts, no ads.
+              </p>
+              <ul class="project__features">
+                <li>Live telemetry: RPM, coolant temperature, throttle position, MAF and more</li>
+                <li>Bluetooth Classic, BLE, Wi-Fi TCP and USB serial adapter support</li>
+                <li>Fuel economy, trips, refuels, DTC fault analysis and vehicle health monitoring</li>
+              </ul>
+              <ul class="project__tags" aria-label="Technologies used in VOLT AutoScan">
+                <li>Kotlin</li>
+                <li>Android</li>
+                <li>ELM327 / OBD-II</li>
+                <li>Bluetooth · BLE · Wi-Fi · USB</li>
+                <li>Room</li>
+                <li>Local-first</li>
+              </ul>
+              <div class="project__actions">
+                <a class="btn btn--primary btn--sm" href="https://github.com/likith007/volt-autoscan" target="_blank" rel="noopener noreferrer">
+                  Repository
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+                <a class="btn btn--ghost btn--sm" href="https://likith007.github.io/volt-autoscan/" target="_blank" rel="noopener noreferrer">
+                  Project site
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/likith007/volt-autoscan/releases/latest" target="_blank" rel="noopener noreferrer">
+                  Latest release
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- OpenDeviceMask -->
+          <article class="project" aria-labelledby="project-mask-title" data-reveal>
+            <div class="project__visual">
+              <svg class="project__art" viewBox="0 0 560 360" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="od-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#081226"/><stop offset=".55" stop-color="#071021"/><stop offset="1" stop-color="#0b1a36"/>
+                  </linearGradient>
+                  <linearGradient id="od-accent" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#38e1ff"/>
+                  </linearGradient>
+                  <radialGradient id="od-glow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#3d8bff" stop-opacity=".34"/><stop offset="1" stop-color="#3d8bff" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="560" height="360" fill="url(#od-bg)"/>
+                <circle cx="452" cy="150" r="200" fill="url(#od-glow)"/>
+                <g stroke="#7fb2ff" stroke-opacity=".06" stroke-width="1">
+                  <path d="M0 60h560M0 120h560M0 180h560M0 240h560M0 300h560"/>
+                </g>
+                <text x="28" y="40" font-size="14" font-weight="600" letter-spacing="1.2" fill="#f2f6ff">OPENDEVICEMASK</text>
+                <rect x="436" y="24" width="96" height="24" rx="12" fill="#101f3d" stroke="#9fc0ff" stroke-opacity=".3"/>
+                <text x="484" y="39.5" text-anchor="middle" class="t-mono" font-size="8" fill="#bfe9ff">ROYAL EDITION</text>
+                <path d="M28 54h504" stroke="#9fc0ff" stroke-opacity=".14"/>
+                <rect x="36" y="74" width="316" height="220" rx="20" fill="#0b1830" fill-opacity=".9" stroke="#9fc0ff" stroke-opacity=".2"/>
+                <rect x="56" y="94" width="34" height="34" rx="10" fill="url(#od-accent)"/>
+                <path d="M73 101 62 105.5v6.2c0 4.6 3.4 8 11 9.8 7.6-1.8 11-5.2 11-9.8v-6.2L73 101Z" fill="#04101f"/>
+                <text x="102" y="109" font-size="16" font-weight="600" fill="#f2f6ff">Device identity</text>
+                <text x="102" y="125" class="t-mono" font-size="8.5" fill="#8fa6cc">SPOOF PROFILE · ACTIVE</text>
+                <rect x="290" y="100" width="42" height="24" rx="12" fill="url(#od-accent)"/>
+                <circle cx="320" cy="112" r="8.5" fill="#04101f"/>
+                <path d="M56 146h276" stroke="#9fc0ff" stroke-opacity=".14"/>
+                <text x="56" y="170" class="t-mono" font-size="8.5" fill="#8fa6cc">DEVICE PRESETS</text>
+                <text x="332" y="170" text-anchor="end" font-size="12" font-weight="500" fill="#e7eeff">78 devices · 15 brands</text>
+                <text x="56" y="197" class="t-mono" font-size="8.5" fill="#8fa6cc">CARRIER PROFILES</text>
+                <text x="332" y="197" text-anchor="end" font-size="12" font-weight="500" fill="#e7eeff">24 country presets</text>
+                <text x="56" y="224" class="t-mono" font-size="8.5" fill="#8fa6cc">CONSISTENCY GUARD</text>
+                <text x="332" y="224" text-anchor="end" font-size="12" font-weight="500" fill="#c8f7e3">Luhn IMEI / EID · MAC</text>
+                <text x="56" y="251" class="t-mono" font-size="8.5" fill="#8fa6cc">INTERNET PERMISSION</text>
+                <text x="332" y="251" text-anchor="end" font-size="12" font-weight="500" fill="#bfe9ff">None — zero requests</text>
+                <g class="t-mono" font-size="8" fill="#a9c4ee">
+                  <rect x="56" y="264" width="66" height="20" rx="10" fill="#10213e" stroke="#9fc0ff" stroke-opacity=".2"/>
+                  <text x="89" y="277" text-anchor="middle">ANDROID ID</text>
+                  <rect x="128" y="264" width="56" height="20" rx="10" fill="#10213e" stroke="#9fc0ff" stroke-opacity=".2"/>
+                  <text x="156" y="277" text-anchor="middle">DRM ID</text>
+                  <rect x="190" y="264" width="60" height="20" rx="10" fill="#10213e" stroke="#9fc0ff" stroke-opacity=".2"/>
+                  <text x="220" y="277" text-anchor="middle">AUTO-SYNC</text>
+                </g>
+                <g transform="translate(452 148)">
+                  <circle r="58" fill="#091830" fill-opacity=".7" stroke="#9fc0ff" stroke-opacity=".18"/>
+                  <circle r="66" fill="none" stroke="#38e1ff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 8"/>
+                  <path d="M0 -30 25 -19.5v21.3C25 18 13.6 28.6 0 34c-13.6-5.4-25-16-25-32.2v-21.3L0-30Z" fill="url(#od-accent)"/>
+                  <path d="m-10.5 1.5 7.5 7.5L12 -4" fill="none" stroke="#04101f" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <rect x="384" y="234" width="136" height="26" rx="13" fill="#0c1d38" stroke="#38e1ff" stroke-opacity=".4"/>
+                <text x="452" y="250.5" text-anchor="middle" class="t-mono" font-size="8.5" fill="#bfe9ff">ZERO INTERNET</text>
+                <text x="452" y="286" text-anchor="middle" class="t-mono" font-size="8.5" fill="#8fa6cc">XPOSED / LSPOSED</text>
+                <text x="452" y="302" text-anchor="middle" class="t-mono" font-size="8.5" fill="#8fa6cc">KOTLIN · MATERIAL 3</text>
+                <text x="28" y="340" class="t-mono" font-size="9" fill="#7f96bd">JSON BACKUP · QUICK SETTINGS TILE · 4×1 WIDGET</text>
+              </svg>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">03</span>
+                <span class="project__category">Android privacy module</span>
+              </div>
+              <h3 class="project__title" id="project-mask-title">OpenDeviceMask</h3>
+              <p class="project__desc">
+                An open-source Xposed/LSPosed module for masking Android device identity, built with
+                Kotlin and Material 3. It pairs hardware-consistent presets with a Consistency Guard
+                that validates checksums — and requests zero INTERNET permission.
+              </p>
+              <ul class="project__features">
+                <li>78 device presets across 15 brands, plus 24 country and carrier profiles</li>
+                <li>Consistency Guard: Luhn IMEI/EID, MAC, Android ID and DRM ID checks</li>
+                <li>libxposed API 101 with legacy fallback, JSON backup, Quick Settings tile and widget</li>
+              </ul>
+              <ul class="project__tags" aria-label="Technologies used in OpenDeviceMask">
+                <li>Kotlin</li>
+                <li>Xposed / LSPosed</li>
+                <li>libxposed API 101</li>
+                <li>Material 3</li>
+                <li>Privacy</li>
+                <li>Zero INTERNET permission</li>
+              </ul>
+              <div class="project__actions">
+                <a class="btn btn--primary btn--sm" href="https://github.com/likith007/OpenDeviceMask" target="_blank" rel="noopener noreferrer">
+                  Repository
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/likith007/OpenDeviceMask/releases/latest" target="_blank" rel="noopener noreferrer">
+                  Latest release
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ REPOSITORIES -->
+    <section class="section section--repos" id="repositories" aria-labelledby="repositories-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">03</span> GitHub index</p>
+          <h2 class="section-title" id="repositories-title">Every public repository,<br>live from GitHub.</h2>
+          <p class="section-lead">
+            Pulled straight from the GitHub REST API — originals, forks and archived projects
+            included. Search, filter and sort without leaving the page.
+          </p>
+        </header>
+
+        <div class="repo-explorer" data-repo-explorer data-state="idle" data-reveal>
+          <div class="repo-toolbar">
+            <div class="field field--search">
+              <label class="sr-only" for="repo-search">Search repositories by name or description</label>
+              <svg class="field__icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="repo-search" type="search" placeholder="Search repositories…" autocomplete="off" spellcheck="false" data-repo-search>
+              <button type="button" class="field__clear" data-repo-clear aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="field field--select">
+              <label class="sr-only" for="repo-language">Filter by programming language</label>
+              <select id="repo-language" data-repo-language>
+                <option value="all">All languages</option>
+              </select>
+              <svg class="field__chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="field field--select">
+              <label class="sr-only" for="repo-sort">Sort repositories</label>
+              <select id="repo-sort" data-repo-sort>
+                <option value="updated">Recently updated</option>
+                <option value="stars">Most stars</option>
+                <option value="name">Name (A–Z)</option>
+              </select>
+              <svg class="field__chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm repo-refresh" data-repo-refresh>
+              <svg class="repo-refresh__icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <div class="repo-toolbar repo-toolbar--sub">
+            <div class="chip-group" role="group" aria-label="Filter by repository type">
+              <button type="button" class="chip is-active" data-repo-type="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-repo-type="original" aria-pressed="false">Originals</button>
+              <button type="button" class="chip" data-repo-type="fork" aria-pressed="false">Forks</button>
+              <button type="button" class="chip" data-repo-type="archived" aria-pressed="false">Archived</button>
+            </div>
+            <p class="repo-status" data-repo-status aria-live="polite">Loading public repositories…</p>
+          </div>
+
+          <div class="repo-notice" data-repo-notice role="status" hidden></div>
+
+          <div class="repo-grid" data-repo-grid aria-busy="true"></div>
+          <div class="repo-state" data-repo-state hidden></div>
+
+          <div class="repo-foot">
+            <p class="repo-foot__note" data-repo-source>
+              Public data from the GitHub REST API. Cached locally for 10 minutes — no account or token required.
+            </p>
+            <a class="btn btn--ghost btn--sm" href="https://github.com/likith007?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" fill="currentColor"/></svg>
+              View GitHub profile
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ STACK -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">04</span> Stack &amp; expertise</p>
+          <h2 class="section-title" id="stack-title">Tools chosen for the job.</h2>
+          <p class="section-lead">
+            Verified across my public repositories, build files and GitHub profile — no ratings,
+            no buzzword bingo.
+          </p>
+        </header>
+
+        <div class="stack-grid">
+          <article class="stack-card" data-reveal>
+            <div class="stack-card__head">
+              <span class="stack-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" focusable="false"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <h3>Languages &amp; core</h3>
+                <p>The foundation I reach for first.</p>
+              </div>
+            </div>
+            <ul class="tech-list" aria-label="Languages and core tools">
+              <li>Kotlin</li>
+              <li>Java</li>
+              <li>Android SDK</li>
+              <li>Gradle</li>
+              <li>Coroutines</li>
+            </ul>
+          </article>
+
+          <article class="stack-card" data-reveal style="--reveal-delay: 80ms">
+            <div class="stack-card__head">
+              <span class="stack-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M9.5 9.5V20" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <div>
+                <h3>UI &amp; architecture</h3>
+                <p>Interfaces that fit the platform.</p>
+              </div>
+            </div>
+            <ul class="tech-list" aria-label="UI and architecture technologies">
+              <li>Jetpack Compose</li>
+              <li>Native Android Views</li>
+              <li>Custom Canvas components</li>
+              <li>Material 3</li>
+              <li>MVVM</li>
+              <li>Room</li>
+            </ul>
+          </article>
+
+          <article class="stack-card" data-reveal style="--reveal-delay: 160ms">
+            <div class="stack-card__head">
+              <span class="stack-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" focusable="false"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <div>
+                <h3>Systems &amp; connectivity</h3>
+                <p>Where software meets hardware.</p>
+              </div>
+            </div>
+            <ul class="tech-list" aria-label="Systems and connectivity technologies">
+              <li>Xposed / LSPosed</li>
+              <li>libxposed API 101</li>
+              <li>ELM327 / OBD-II</li>
+              <li>Bluetooth Classic &amp; BLE</li>
+              <li>USB serial</li>
+              <li>Wi-Fi TCP</li>
+              <li>MediaSession</li>
+              <li>Android location</li>
+            </ul>
+          </article>
+
+          <article class="stack-card" data-reveal style="--reveal-delay: 240ms">
+            <div class="stack-card__head">
+              <span class="stack-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.5" cy="17.5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <div>
+                <h3>Practice &amp; tooling</h3>
+                <p>How the work gets shipped.</p>
+              </div>
+            </div>
+            <ul class="tech-list" aria-label="Practices and tooling">
+              <li>Git</li>
+              <li>Linux</li>
+              <li>GitHub Actions</li>
+              <li>KSP</li>
+              <li>Detekt</li>
+              <li>ktlint</li>
+              <li>Offline-first storage</li>
+              <li>JSON / CSV / Excel export</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="stack-note" data-reveal>
+          Based on public repositories, release notes and build configuration as of December 2026.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ JOURNEY -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">05</span> Development journey</p>
+          <h2 class="section-title" id="journey-title">A short, verifiable trail.</h2>
+          <p class="section-lead">
+            Only what public GitHub metadata and release history can back up — no invented dates,
+            employers or credentials.
+          </p>
+        </header>
+
+        <ol class="timeline">
+          <li class="timeline__item" data-reveal>
+            <time class="timeline__date" datetime="2020-04-12">April 12, 2020</time>
+            <div class="timeline__content">
+              <h3>Joined GitHub</h3>
+              <p>Created the <strong>likith007</strong> account on GitHub — the home of every public project since.</p>
+            </div>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <time class="timeline__date" datetime="2026-12-06">December 6, 2026</time>
+            <div class="timeline__content">
+              <h3>Duesy Smart Collections</h3>
+              <p>
+                Published the offline-first collections manager: Excel ledger import, Room-backed
+                balances and personalised WhatsApp payment reminders. It reached v2.7.0 on December 21.
+              </p>
+              <a class="text-link text-link--arrow" href="https://github.com/likith007/duesy-smart-collections/releases/tag/v2.7.0" target="_blank" rel="noopener noreferrer">
+                v2.7.0 release notes <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
+              </a>
+            </div>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <time class="timeline__date" datetime="2026-12-11">December 11, 2026</time>
+            <div class="timeline__content">
+              <h3>VOLT Launcher v1.0.0</h3>
+              <p>
+                First public release of the Midnight EV launcher for Allwinner K2501 head units —
+                Kotlin, native Android Views and a custom Canvas cockpit. v1.1.0 followed with
+                reliability and customisation work.
+              </p>
+              <a class="text-link text-link--arrow" href="https://github.com/likith007/volt-launcher/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+                v1.0.0 release notes <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
+              </a>
+            </div>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <time class="timeline__date" datetime="2026-12-16">December 16, 2026</time>
+            <div class="timeline__content">
+              <h3>VOLT AutoScan</h3>
+              <p>
+                Published the ELM327 OBD-II scanner and telemetry app. It reached v4.0.0
+                “Royal Obsidian” on December 21, with a dedicated project site.
+              </p>
+              <a class="text-link text-link--arrow" href="https://github.com/likith007/volt-autoscan/releases/tag/v4.0.0" target="_blank" rel="noopener noreferrer">
+                v4.0.0 release notes <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
+              </a>
+            </div>
+          </li>
+          <li class="timeline__item" data-reveal>
+            <time class="timeline__date" datetime="2026-12-20">December 20, 2026</time>
+            <div class="timeline__content">
+              <h3>OpenDeviceMask</h3>
+              <p>
+                Published the Xposed/LSPosed device-identity module. v1.2.1 “Royal Edition” shipped
+                on December 21 with 78 device presets, 24 carrier profiles and zero INTERNET permission.
+              </p>
+              <a class="text-link text-link--arrow" href="https://github.com/likith007/OpenDeviceMask/releases/tag/v1.2.1" target="_blank" rel="noopener noreferrer">
+                v1.2.1 release notes <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
+              </a>
+            </div>
+          </li>
+          <li class="timeline__item timeline__item--now" data-reveal>
+            <time class="timeline__date" datetime="2026-12-21">December 21, 2026</time>
+            <div class="timeline__content">
+              <h3>Portfolio, rebuilt</h3>
+              <p>
+                Replaced the placeholder page with this full portfolio — semantic HTML, modern CSS
+                and vanilla JavaScript, served by GitHub Pages.
+              </p>
+              <a class="text-link text-link--arrow" href="https://github.com/likith007/likith007.github.io" target="_blank" rel="noopener noreferrer">
+                View the source <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
+              </a>
+            </div>
+          </li>
+        </ol>
+        <p class="timeline__note">Sources: GitHub REST API repository metadata and release history. Last checked December 2026.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ PRESENCE -->
+    <section class="section" id="presence" aria-labelledby="presence-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__num">06</span> Presence</p>
+          <h2 class="section-title" id="presence-title">One verified home on the web.</h2>
+          <p class="section-lead">
+            GitHub is my primary public channel. No other social profiles are linked from my GitHub
+            account, so everything here points to places that actually exist.
+          </p>
+        </header>
+
+        <div class="presence-grid">
+          <a class="presence-card" href="https://github.com/likith007" target="_blank" rel="noopener noreferrer" data-reveal>
+            <span class="presence-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" fill="currentColor"/></svg>
+            </span>
+            <h3>GitHub profile</h3>
+            <p class="presence-card__url">github.com/likith007</p>
+            <p>Source code, releases, issues and everything public — all in one place.</p>
+            <span class="presence-card__cta" aria-hidden="true">Open profile <span>↗</span></span>
+            <span class="sr-only">(opens in new tab)</span>
+          </a>
+
+          <a class="presence-card" href="https://likith007.github.io/volt-autoscan/" target="_blank" rel="noopener noreferrer" data-reveal style="--reveal-delay: 80ms">
+            <span class="presence-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><rect x="3" y="4.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20.5h8M12 17.5v3M7 13l3-3 2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>VOLT AutoScan site</h3>
+            <p class="presence-card__url">likith007.github.io/volt-autoscan</p>
+            <p>The dedicated project page for the OBD-II scanner, telemetry and vehicle-health app.</p>
+            <span class="presence-card__cta" aria-hidden="true">Visit site <span>↗</span></span>
+            <span class="sr-only">(opens in new tab)</span>
+          </a>
+
+          <a class="presence-card" href="https://github.com/likith007/likith007.github.io" target="_blank" rel="noopener noreferrer" data-reveal style="--reveal-delay: 160ms">
+            <span class="presence-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Portfolio source</h3>
+            <p class="presence-card__url">github.com/likith007/likith007.github.io</p>
+            <p>The code behind this site: hand-written HTML, CSS and vanilla JavaScript, hosted on GitHub Pages.</p>
+            <span class="presence-card__cta" aria-hidden="true">Browse source <span>↗</span></span>
+            <span class="sr-only">(opens in new tab)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CONTACT -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__panel" data-reveal>
+          <div class="contact__decor" aria-hidden="true"></div>
+          <p class="eyebrow"><span class="eyebrow__num">07</span> Contact</p>
+          <h2 class="section-title contact__title" id="contact-title">Have an Android problem<br>worth solving?</h2>
+          <p class="contact__text">
+            For bug reports, questions or collaboration on open-source Android and automotive work,
+            GitHub is the best place to reach me. Issues and repository conversations keep everything
+            public and searchable.
+          </p>
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="https://github.com/likith007" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z" fill="currentColor"/></svg>
+              Reach out on GitHub
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/likith007/likith007.github.io/issues" target="_blank" rel="noopener noreferrer">
+              Report a site issue
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="sr-only">(opens in new tab)</span>
+            </a>
+          </div>
+          <p class="contact__note">No contact form and no mailing list — just a direct line to GitHub.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="Likith Gowda — back to top">
+            <svg class="brand__mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="brand-grad-foot" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2f7dff"/>
+                  <stop offset="1" stop-color="#35e0ff"/>
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="15.5" fill="url(#brand-grad-foot)"/>
+              <path d="M21 15h9.5v24.5H45V49H21z" fill="#040e1e"/>
+              <rect x="45" y="15" width="4" height="13" rx="2" fill="#040e1e"/>
+            </svg>
+            <span class="brand__text">
+              <strong>Likith Gowda</strong>
+              <span>Android Developer</span>
+            </span>
+          </a>
+          <p>Android systems, automotive telemetry and local-first apps — built in Kotlin, shared openly.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Footer">
+          <h2 class="footer__heading">Explore</h2>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Selected work</a></li>
+            <li><a href="#repositories">Repositories</a></li>
+            <li><a href="#stack">Stack &amp; expertise</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Elsewhere</h2>
+          <ul>
+            <li><a href="https://github.com/likith007" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></li>
+            <li><a href="https://likith007.github.io/volt-autoscan/" target="_blank" rel="noopener noreferrer">VOLT AutoScan site <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></li>
+            <li><a href="https://github.com/likith007/likith007.github.io" target="_blank" rel="noopener noreferrer">Portfolio source <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></li>
+            <li><a href="https://github.com/likith007/likith007.github.io/issues" target="_blank" rel="noopener noreferrer">Report a site issue <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Colophon</h2>
+          <ul class="footer__plain">
+            <li>Semantic HTML5</li>
+            <li>Hand-written CSS</li>
+            <li>Vanilla JavaScript</li>
+            <li>Self-hosted fonts</li>
+            <li>No analytics or trackers</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> Likith Gowda.</p>
+        <p class="footer__host">Hosted on GitHub Pages · Source on GitHub</p>
+        <a class="footer__top-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ TEMPLATES -->
+  <template id="repo-card-template">
+    <article class="repo-card">
+      <div class="repo-card__head">
+        <span class="repo-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5V4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 19a2.5 2.5 0 0 1 2.5-2.5H19" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        </span>
+        <h3 class="repo-card__name">
+          <a class="repo-card__link" href="#" target="_blank" rel="noopener noreferrer" data-repo-link>
+            <span data-repo-name></span>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </h3>
+        <span class="badge badge--origin" data-repo-original>Original</span>
+        <span class="badge badge--fork" data-repo-fork-badge hidden>Fork</span>
+        <span class="badge badge--archived" data-repo-archived-badge hidden>Archived</span>
+      </div>
+      <p class="repo-card__fork" data-repo-fork-from hidden></p>
+      <p class="repo-card__desc" data-repo-desc></p>
+      <div class="repo-card__meta">
+        <span class="repo-meta repo-meta--lang" data-repo-lang-wrap>
+          <span class="lang-dot" data-repo-lang-dot aria-hidden="true"></span>
+          <span data-repo-lang></span>
+        </span>
+        <span class="repo-meta" title="Stars">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span data-repo-stars>0</span><span class="sr-only"> stars</span>
+        </span>
+        <span class="repo-meta" title="Forks">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="5.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="5.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 7.7v2.1a2.7 2.7 0 0 0 2.7 2.7h4.6a2.7 2.7 0 0 0 2.7-2.7V7.7M12 12.5v3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span data-repo-forks>0</span><span class="sr-only"> forks</span>
+        </span>
+        <span class="repo-meta repo-meta--updated">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Updated <time data-repo-updated></time></span>
+        </span>
+      </div>
+      <div class="repo-card__foot">
+        <span class="repo-card__archived" data-repo-archived-note hidden>Archived — read-only</span>
+        <span class="repo-card__cta" aria-hidden="true">
+          View repository
+          <svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+    </article>
+  </template>
+
+  <template id="repo-skeleton-template">
+    <div class="repo-card repo-card--skeleton" aria-hidden="true">
+      <div class="repo-card__head">
+        <span class="sk sk--icon"></span>
+        <span class="sk sk--title"></span>
+      </div>
+      <div class="sk sk--line"></div>
+      <div class="sk sk--line"></div>
+      <div class="sk sk--line sk--short"></div>
+      <div class="repo-card__meta">
+        <span class="sk sk--pill"></span>
+        <span class="sk sk--pill"></span>
+        <span class="sk sk--pill"></span>
+      </div>
+    </div>
+  </template>
+
+  <template id="repo-error-template">
+    <div class="repo-state__inner">
+      <span class="repo-state__icon repo-state__icon--error" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M12 3.8 21 19.5H3L12 3.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.5v4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.7" r="1" fill="currentColor"/></svg>
+      </span>
+      <h3>Couldn't load repositories</h3>
+      <p data-error-message></p>
+      <div class="repo-state__actions">
+        <button type="button" class="btn btn--primary btn--sm" data-repo-retry>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Try again
+        </button>
+        <a class="btn btn--ghost btn--sm" href="https://github.com/likith007?tab=repositories" target="_blank" rel="noopener noreferrer">
+          Open GitHub profile
+          <span class="sr-only">(opens in new tab)</span>
+        </a>
+      </div>
+    </div>
+  </template>
+
+  <template id="repo-empty-template">
+    <div class="repo-state__inner">
+      <span class="repo-state__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </span>
+      <h3>No repositories match your filters</h3>
+      <p>Try a different search term, or clear the filters to see every public repository again.</p>
+      <div class="repo-state__actions">
+        <button type="button" class="btn btn--primary btn--sm" data-repo-clear-filters>Clear filters</button>
+      </div>
+    </div>
+  </template>
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/repos.js"></script>
 </body>
 </html>

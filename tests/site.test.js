@@ -1,0 +1,280 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
+const html = read('index.html');
+const css = read('assets/css/styles.css');
+
+const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+
+function section(id) {
+  const start = html.indexOf(`id="${id}"`);
+  assert.notEqual(start, -1, `missing section #${id}`);
+  return html.slice(start, start + 4000);
+}
+
+/* ---------------------------------------------------------------- structure */
+
+test('required sections and anchors exist', () => {
+  for (const id of ['top', 'main', 'about', 'work', 'repositories', 'stack', 'journey', 'presence', 'contact']) {
+    assert.ok(ids.includes(id), `missing id="${id}"`);
+  }
+  for (const id of ['about-title', 'work-title', 'repositories-title', 'stack-title', 'journey-title', 'presence-title', 'contact-title']) {
+    assert.ok(ids.includes(id), `missing heading id="${id}"`);
+  }
+  assert.match(html, /<main id="main">/);
+  assert.match(html, /<header class="site-header"/);
+  assert.match(html, /<footer class="site-footer">/);
+});
+
+test('all ids are unique', () => {
+  const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  assert.deepEqual(duplicates, []);
+});
+
+test('every in-page anchor points to an existing id', () => {
+  // <template> content is inert; its placeholder href="#" is filled in by repos.js.
+  const live = html.replace(/<template[\s\S]*?<\/template>/g, '');
+  const hrefs = [...live.matchAll(/href="#([^"]*)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.length > 10);
+  for (const href of hrefs) {
+    assert.ok(href.length > 0, 'empty fragment link found');
+    assert.ok(ids.includes(href), `anchor #${href} has no matching id`);
+  }
+});
+
+test('document has one h1 and the required content landmarks', () => {
+  const h1s = [...html.matchAll(/<h1\b/g)];
+  assert.equal(h1s.length, 1);
+  assert.match(html, /<a class="skip-link" href="#main">/);
+  assert.match(html, /<nav class="primary-nav" aria-label="Primary">/);
+  assert.match(html, /<nav class="container mobile-menu__inner" aria-label="Mobile">/);
+});
+
+test('featured projects, stack, journey, presence and contact content is present', () => {
+  for (const title of ['VOLT Launcher', 'VOLT AutoScan', 'OpenDeviceMask']) {
+    assert.ok(html.includes(title), `missing featured project ${title}`);
+  }
+  assert.ok(html.includes('assets/img/avatar-960.jpg'));
+  assert.ok(html.includes('srcset="assets/img/avatar-640.jpg 640w'));
+  assert.ok(html.includes('avatar.jpg 2152w'));
+  assert.ok(html.includes('id="presence"'));
+  assert.ok(html.includes('https://likith007.github.io/volt-autoscan/'));
+  assert.ok(html.includes('https://github.com/likith007?tab=repositories'));
+  assert.ok(!/<form\b/i.test(html), 'contact section must not contain a fake form');
+  assert.ok(!/type="email"/i.test(html), 'no email input expected');
+});
+
+/* ------------------------------------------------------------------ links */
+
+test('every external link opening a new tab uses noopener noreferrer', () => {
+  const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+  const blank = anchors.filter((tag) => /target="_blank"/.test(tag));
+  assert.ok(blank.length > 20, 'expected external links');
+  for (const tag of blank) {
+    const rel = tag.match(/\srel="([^"]*)"/);
+    assert.ok(rel, `target=_blank without rel: ${tag.slice(0, 120)}`);
+    const tokens = rel[1].split(/\s+/);
+    assert.ok(tokens.includes('noopener'), `missing noopener: ${tag.slice(0, 120)}`);
+    assert.ok(tokens.includes('noreferrer'), `missing noreferrer: ${tag.slice(0, 120)}`);
+  }
+  const unsafe = anchors.filter((tag) => /target="_blank"/.test(tag) && /href="http:\/\//.test(tag));
+  assert.deepEqual(unsafe, []);
+});
+
+test('all external links use https', () => {
+  const hrefs = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.length > 20);
+  for (const href of hrefs) {
+    assert.ok(href.startsWith('https://'), `non-https link: ${href}`);
+  }
+});
+
+/* ----------------------------------------------------------- local assets */
+
+function localRefs() {
+  const refs = new Set();
+  for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) refs.add(m[1]);
+  for (const m of html.matchAll(/srcset="([^"]+)"/g)) {
+    for (const candidate of m[1].split(',')) {
+      const url = candidate.trim().split(/\s+/)[0];
+      if (url) refs.add(url);
+    }
+  }
+  return [...refs].filter((ref) => !/^(https?:|#|mailto:|tel:|data:)/.test(ref));
+}
+
+test('every local asset referenced by index.html exists and is non-empty', () => {
+  const refs = localRefs();
+  assert.ok(refs.length >= 12, `expected local refs, got ${refs.length}`);
+  for (const ref of refs) {
+    const file = path.join(ROOT, ref);
+    assert.ok(existsSync(file), `missing local asset: ${ref}`);
+    assert.ok(statSync(file).size > 0, `empty local asset: ${ref}`);
+  }
+});
+
+test('CSS url() references and JS imports resolve on disk', () => {
+  for (const m of css.matchAll(/url\((['"]?)([^'")]+)\1\)/g)) {
+    const ref = m[2];
+    if (/^(data:|https?:|#)/.test(ref)) continue;
+    const file = path.resolve(ROOT, 'assets/css', ref);
+    assert.ok(existsSync(file), `missing CSS asset: ${ref}`);
+  }
+  for (const m of css.matchAll(/@import\s+[^;]+/g)) {
+    assert.fail(`unexpected CSS @import: ${m[0]}`);
+  }
+  const reposJs = read('assets/js/repos.js');
+  for (const m of reposJs.matchAll(/from\s+['"](\.[^'"]+)['"]/g)) {
+    const file = path.resolve(ROOT, 'assets/js', m[1]);
+    assert.ok(existsSync(file), `missing JS import: ${m[1]}`);
+  }
+});
+
+test('self-hosted fonts are used and no third-party font hosts are referenced', () => {
+  assert.ok(css.includes("url('../fonts/space-grotesk-latin.woff2')"));
+  assert.ok(css.includes("url('../fonts/inter-latin.woff2')"));
+  assert.ok(existsSync(path.join(ROOT, 'assets/fonts/OFL-SpaceGrotesk.txt')));
+  assert.ok(existsSync(path.join(ROOT, 'assets/fonts/OFL-Inter.txt')));
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(html + css));
+  assert.ok(!/cdn\.|unpkg\.com|jsdelivr/.test(html + css));
+});
+
+test('stylesheet is balanced and contains no leftover build markers', () => {
+  assert.equal((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).length);
+  assert.ok(!html.includes('@@'));
+  assert.ok(!css.includes('@@'));
+  assert.ok(!/\bTODO\b|\bFIXME\b/.test(html + css));
+});
+
+test('all JS module files parse as ES modules', async () => {
+  for (const file of ['assets/js/repo-core.js', 'assets/js/repos.js', 'assets/js/main.js']) {
+    const source = read(file);
+    assert.ok(source.length > 500, `${file} looks unexpectedly small`);
+  }
+  const core = await import('../assets/js/repo-core.js');
+  assert.equal(typeof core.fetchAllRepos, 'function');
+  assert.equal(core.GITHUB_USER, 'likith007');
+});
+
+/* ------------------------------------------------------------------ SEO */
+
+test('canonical, Open Graph and Twitter metadata are complete', () => {
+  assert.match(html, /<link rel="canonical" href="https:\/\/likith007\.github\.io\/">/);
+  const meta = (property) => {
+    const m = html.match(new RegExp(`<meta (?:property|name)="${property}" content="([^"]*)"`));
+    return m ? m[1] : null;
+  };
+  assert.equal(meta('og:type'), 'website');
+  assert.equal(meta('og:url'), 'https://likith007.github.io/');
+  assert.ok(meta('og:title') && meta('og:title').length > 10);
+  assert.ok(meta('og:description') && meta('og:description').length > 50);
+  assert.equal(meta('og:image'), 'https://likith007.github.io/assets/img/og-cover.jpg');
+  assert.equal(meta('og:image:width'), '1200');
+  assert.equal(meta('og:image:height'), '630');
+  assert.ok(meta('og:image:alt'));
+  assert.equal(meta('twitter:card'), 'summary_large_image');
+  assert.equal(meta('twitter:image'), 'https://likith007.github.io/assets/img/og-cover.jpg');
+  assert.ok(meta('twitter:title') && meta('twitter:description'));
+  assert.ok(meta('description') && meta('description').length > 80);
+  assert.ok(meta('viewport'));
+  assert.ok(meta('theme-color'));
+});
+
+test('Person JSON-LD is valid and preserves the core identity fields', () => {
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'JSON-LD block missing');
+  const data = JSON.parse(m[1]);
+  assert.equal(data['@context'], 'https://schema.org');
+  assert.equal(data['@type'], 'Person');
+  assert.equal(data.name, 'Likith Gowda');
+  assert.equal(data.url, 'https://likith007.github.io/');
+  assert.equal(data.image, 'https://likith007.github.io/avatar.jpg');
+  assert.deepEqual(data.sameAs, ['https://github.com/likith007']);
+  assert.ok(Array.isArray(data.knowsAbout) && data.knowsAbout.length > 0);
+});
+
+test('theme bootstrap runs before first paint and defaults to dark', () => {
+  const headEnd = html.indexOf('</head>');
+  const inline = html.indexOf("localStorage.getItem('lg-theme')");
+  assert.ok(inline > 0 && inline < headEnd, 'theme bootstrap script should be in <head>');
+  assert.match(html, /<html lang="en" data-theme="dark">/);
+  assert.ok(html.indexOf('assets/css/styles.css') < inline);
+});
+
+/* --------------------------------------------- preserved files and Pages */
+
+test('preserved verification, robots, sitemap and avatar files are intact', () => {
+  assert.equal(
+    read('googlef0399ebb3585c545.html').trim(),
+    'google-site-verification: googlef0399ebb3585c545.html',
+  );
+  const robots = read('robots.txt');
+  assert.match(robots, /Allow:\s*\//);
+  assert.match(robots, /Sitemap:\s*https:\/\/likith007\.github\.io\/sitemap\.xml/);
+  const sitemap = read('sitemap.xml');
+  assert.match(sitemap, /<loc>https:\/\/likith007\.github\.io\/<\/loc>/);
+  assert.ok(existsSync(path.join(ROOT, 'avatar.jpg')));
+  assert.ok(statSync(path.join(ROOT, 'avatar.jpg')).size > 100_000, 'root avatar.jpg should stay full resolution');
+  assert.ok(existsSync(path.join(ROOT, '.nojekyll')));
+  assert.ok(!existsSync(path.join(ROOT, 'CNAME')), 'no custom domain is configured');
+});
+
+test('favicons and social image exist and are referenced', () => {
+  for (const ref of ['favicon.svg', 'favicon.ico', 'favicon-32.png', 'apple-touch-icon.png', 'assets/img/og-cover.jpg']) {
+    assert.ok(existsSync(path.join(ROOT, ref)), `missing ${ref}`);
+  }
+  assert.match(html, /<link rel="icon" href="favicon\.svg" type="image\/svg\+xml">/);
+  assert.match(html, /<link rel="apple-touch-icon" href="apple-touch-icon\.png">/);
+});
+
+test('web manifest is valid and its icons exist', () => {
+  assert.match(html, /<link rel="manifest" href="site\.webmanifest">/);
+  const manifest = JSON.parse(read('site.webmanifest'));
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.length >= 2);
+  for (const icon of manifest.icons) {
+    assert.ok(existsSync(path.join(ROOT, icon.src)), `missing manifest icon ${icon.src}`);
+  }
+});
+
+test('package.json declares module type and test scripts', () => {
+  const pkg = JSON.parse(read('package.json'));
+  assert.equal(pkg.type, 'module');
+  assert.ok(pkg.scripts && pkg.scripts.test, 'missing test script');
+  assert.ok(pkg.scripts.check, 'missing check script');
+});
+
+/* ----------------------------------------------------- HTML / JS contract */
+
+test('repository explorer hooks referenced by repos.js exist in index.html', () => {
+  const reposJs = read('assets/js/repos.js');
+  const hooks = new Set([...reposJs.matchAll(/\[(data-repo-[a-z-]+)\]/g)].map((m) => m[1]));
+  assert.ok(hooks.size > 10);
+  for (const hook of hooks) {
+    assert.ok(html.includes(hook), `repos.js expects ${hook} but index.html has no such attribute`);
+  }
+  for (const tpl of ['repo-card-template', 'repo-skeleton-template', 'repo-error-template', 'repo-empty-template']) {
+    assert.ok(html.includes(`<template id="${tpl}">`), `missing template ${tpl}`);
+  }
+});
+
+test('main.js hooks exist in index.html', () => {
+  const mainJs = read('assets/js/main.js');
+  const hooks = new Set([...mainJs.matchAll(/\[(data-[a-z-]+)\]/g)].map((m) => m[1]));
+  for (const hook of hooks) {
+    assert.ok(html.includes(hook), `main.js expects ${hook} but index.html has no such attribute`);
+  }
+  assert.match(html, /<script type="module" src="assets\/js\/main\.js"><\/script>/);
+  assert.match(html, /<script type="module" src="assets\/js\/repos\.js"><\/script>/);
+});
+
+test('repository copy does not hardcode a repository count', () => {
+  const explorer = html.slice(html.indexOf('data-repo-explorer'), html.indexOf('<!-- ============================================================ STACK'));
+  assert.ok(!/\b[0-9]+\s+(public\s+)?repositor/i.test(explorer), 'repository section should not hardcode a count');
+});

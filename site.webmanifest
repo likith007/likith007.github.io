@@ -1,0 +1,24 @@
+{
+  "name": "Likith Gowda — Android Developer",
+  "short_name": "Likith Gowda",
+  "description": "Portfolio of Likith Gowda (likith007) — Android systems, automotive OBD-II software and open-source projects.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#04070f",
+  "theme_color": "#04070f",
+  "icons": [
+    {
+      "src": "assets/img/icon-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
