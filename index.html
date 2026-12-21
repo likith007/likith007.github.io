@@ -1,37 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>likith007</title>
-<meta name="description" content="likith007 — Android, automotive, OBD2 and Kotlin developer. Portfolio of open-source projects including volt-autoscan, volt-launcher and duesy-smart-collections.">
-<link rel="canonical" href="https://github.io">
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #0b0c10; color: #c5c6c7; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }
-.container { max-width: 720px; margin: 0 auto; padding: 2rem 1rem; }
-h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-p.lead { color: #8f9096; margin-bottom: 2rem; }
-ul.links { list-style: none; display: grid; gap: 1rem; }
-ul.links li a { display: block; background: #1f2833; border: 1px solid #3a3f4b; border-radius: 8px; padding: 1rem 1.25rem; color: #66fcf1; text-decoration: none; font-weight: 600; transition: 0.2s; }
-ul.links li a:hover { background: #273040; border-color: #66fcf1; color: #fff; }
-footer { margin-top: 3rem; color: #4f5057; font-size: 0.85rem; text-align: center; }
-@media (max-width: 480px) { .container { padding: 1rem; } h1 { font-size: 1.5rem; } }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>likith007 — Android System, Xposed/LSPosed & Automotive Developer</title>
+  <meta name="description" content="Official open-source portfolio of likith007 featuring OpenDeviceMask (LSPosed device spoofer), VOLT AutoScan (OBD2 telemetry), VOLT Launcher, and Duesy Smart Collections." />
+  <link rel="canonical" href="https://likith007.github.io/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "likith007",
+    "url": "https://likith007.github.io/",
+    "sameAs": ["https://github.com"],
+    "jobTitle": "Android & Automotive Software Developer"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: rgba(19, 25, 38, 0.78);
+      --border: rgba(99, 130, 190, 0.18);
+      --border-hover: rgba(88, 166, 255, 0.55);
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-2: #a371f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(88, 166, 255, 0.12), transparent 38%),
+                  radial-gradient(circle at 85% 20%, rgba(163, 113, 247, 0.10), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 3.5rem 1.25rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      margin-bottom: 3rem;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+    .badge-top {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(88, 166, 255, 0.12);
+      border: 1px solid rgba(88, 166, 255, 0.25);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 30%, #79c0ff 70%, #d2a8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 1.6rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1f6feb, #388bfd);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(31, 111, 235, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(31, 111, 235, 0.5); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-hover); background: rgba(255, 255, 255, 0.09); }
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.4rem;
+    }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+    .card h2 { font-size: 1.3rem; font-weight: 700; }
+    .card h2 a { color: var(--text); text-decoration: none; }
+    .card h2 a:hover { color: var(--accent); }
+    .pill-status {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(63, 185, 80, 0.14);
+      color: #56d364;
+      border: 1px solid rgba(63, 185, 80, 0.3);
+    }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.15rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.3rem; }
+    .tag {
+      background: rgba(88, 166, 255, 0.1);
+      color: #79c0ff;
+      border: 1px solid rgba(88, 166, 255, 0.2);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+    .card-links { display: flex; gap: 0.75rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .card-links a { color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .card-links a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-<div class="container">
-<h1>likith007</h1>
-<p class="lead">Android &bull; Kotlin &bull; Automotive &bull; OBD2 telemetry &bull; Open source</p>
-<ul class="links">
-<li><a href="https://github.com" target="_blank" rel="noopener">volt-autoscan</a></li>
-<li><a href="https://github.com" target="_blank" rel="noopener">volt-launcher</a></li>
-<li><a href="https://github.com" target="_blank" rel="noopener">duesy-smart-collections</a></li>
-<li><a href="https://github.com" target="_blank" rel="noopener">likith007.github.io</a></li>
-<li><a href="https://github.com" target="_blank" rel="noopener">GitHub profile</a></li>
-    <li><a href="https://github.com" target="_blank" rel="noopener">OpenDeviceMask</a> — Open-source Android Xposed/LSPosed device-identity spoofing module (Kotlin & Material 3)</li>
-</ul>
-</div>
-<footer>&copy; 2026 likith007. Built with HTML.</footer>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-top">Open-Source Android &amp; Automotive Engineer</div>
+      <h1>likith007</h1>
+      <p>Building privacy-first Xposed/LSPosed system modules, real-time OBD2 automotive telemetry suites, and offline-first Kotlin applications.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com">GitHub Profile</a>
+        <a class="btn btn-secondary" href="https://github.com/OpenDeviceMask/releases/latest">OpenDeviceMask v1.2.1</a>
+        <a class="btn btn-secondary" href="https://github.com?tab=repositories">All Repositories</a>
+      </div>
+    </header>
+
+    <div class="section-title">Featured Open-Source Projects</div>
+
+    <main class="grid">
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h2><a href="https://github.com/OpenDeviceMask">OpenDeviceMask</a></h2>
+            <span class="pill-status">v1.2.1 Royal Edition</span>
+          </div>
+          <p>Privacy-focused Android Xposed/LSPosed device-identity spoofing module featuring 78 device presets, 24 carrier configurations, Luhn validation, Material 3 Expressive themes, and zero internet permissions.</p>
+          <div class="tags">
+            <span class="tag">Kotlin</span>
+            <span class="tag">Xposed / LSPosed</span>
+            <span class="tag">Material 3</span>
+            <span class="tag">Privacy</span>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/OpenDeviceMask">Source Code &rarr;</a>
+          <a href="https://github.com/OpenDeviceMask/releases/latest">Download Signed APK &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h2><a href="https://github.com/volt-autoscan">VOLT AutoScan</a></h2>
+            <span class="pill-status">Open Source</span>
+          </div>
+          <p>Android OBD2 diagnostic scanner for ELM327 adapters (Bluetooth, BLE, Wi-Fi, USB) providing live engine telemetry, fuel economy metrics, DTC fault codes, and vehicle health tracking.</p>
+          <div class="tags">
+            <span class="tag">Kotlin</span>
+            <span class="tag">OBD2 / ELM327</span>
+            <span class="tag">BLE / USB</span>
+            <span class="tag">Telemetry</span>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/volt-autoscan">Source Code &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h2><a href="https://github.com/volt-launcher">VOLT Launcher</a></h2>
+            <span class="pill-status">Open Source</span>
+          </div>
+          <p>Premium automotive Android head-unit launcher engineered specifically for Allwinner K2501 systems (Android 10, 32-bit), built with Kotlin and native Android Views.</p>
+          <div class="tags">
+            <span class="tag">Kotlin</span>
+            <span class="tag">Car Launcher</span>
+            <span class="tag">Allwinner K2501</span>
+            <span class="tag">Native Views</span>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/volt-launcher">Source Code &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h2><a href="https://github.com/duesy-smart-collections">Duesy Smart Collections</a></h2>
+            <span class="pill-status">Open Source</span>
+          </div>
+          <p>Offline-first Android smart collections manager built with Jetpack Compose and Room. Import Excel dues, track customer balances, record payments, and send local WhatsApp reminders.</p>
+          <div class="tags">
+            <span class="tag">Kotlin</span>
+            <span class="tag">Jetpack Compose</span>
+            <span class="tag">Room DB</span>
+            <span class="tag">Offline-First</span>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/duesy-smart-collections">Source Code &rarr;</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 likith007 &bull; Open-Source Software on GitHub</p>
+    </footer>
+  </div>
 </body>
 </html>
