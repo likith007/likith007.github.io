@@ -70,7 +70,7 @@ python3 -m http.server 8080
 Requires Node.js 18+ (tested on Node 24). No dependencies to install.
 
 ```bash
-npm test        # 58 unit + static site tests (node --test)
+npm test        # 59 unit + static site tests (node --test)
 npm run check   # 17-check static audit: assets, metadata, links, icons, preserved files
 ```
 

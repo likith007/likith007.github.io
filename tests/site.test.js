@@ -180,9 +180,19 @@ test('canonical, Open Graph and Twitter metadata are complete', () => {
   assert.equal(meta('twitter:card'), 'summary_large_image');
   assert.equal(meta('twitter:image'), 'https://likith007.github.io/assets/img/og-cover.jpg');
   assert.ok(meta('twitter:title') && meta('twitter:description'));
-  assert.ok(meta('description') && meta('description').length > 80);
+  const description = meta('description');
+  assert.ok(description && description.length > 80 && description.length <= 160, `meta description length ${description ? description.length : 0}`);
   assert.ok(meta('viewport'));
   assert.ok(meta('theme-color'));
+});
+
+test('all inline SVGs are hidden from assistive technology', () => {
+  const svgs = html.match(/<svg\b[^>]*>/g) || [];
+  assert.ok(svgs.length > 0);
+  for (const tag of svgs) {
+    assert.ok(tag.includes('aria-hidden="true"'), `SVG missing aria-hidden: ${tag.slice(0, 80)}`);
+    assert.ok(tag.includes('focusable="false"'), `SVG missing focusable="false": ${tag.slice(0, 80)}`);
+  }
 });
 
 test('Person JSON-LD is valid and preserves the core identity fields', () => {

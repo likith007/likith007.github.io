@@ -65,6 +65,9 @@
   --warning: #ffb454;
   --danger: #ff7385;
 
+  --field-focus-border: rgba(56, 225, 255, 0.55);
+  --field-focus-halo: rgba(56, 225, 255, 0.12);
+
   --glass-blur: blur(18px) saturate(135%);
   --header-bg: rgba(4, 7, 15, 0.72);
   --card-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -113,13 +116,16 @@
   --accent-soft: rgba(11, 95, 230, 0.09);
   --text-gradient: linear-gradient(100deg, #0a4fd0 0%, #067a98 100%);
 
-  --btn-primary-bg: linear-gradient(120deg, #0b5fe6 0%, #0884a8 100%);
+  --btn-primary-bg: linear-gradient(120deg, #0b5fe6 0%, #066f90 100%);
   --btn-primary-ink: #ffffff;
   --btn-primary-shadow: 0 12px 28px -14px rgba(11, 95, 230, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 
   --success: #0b7a55;
   --warning: #8a5300;
   --danger: #b42336;
+
+  --field-focus-border: #06728f;
+  --field-focus-halo: rgba(6, 114, 143, 0.16);
 
   --header-bg: rgba(244, 247, 252, 0.8);
   --card-shadow: 0 22px 50px -32px rgba(15, 40, 90, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -1506,8 +1512,8 @@ button {
 }
 
 .field:focus-within {
-  border-color: rgba(56, 225, 255, 0.55);
-  box-shadow: 0 0 0 3px rgba(56, 225, 255, 0.12);
+  border-color: var(--field-focus-border);
+  box-shadow: 0 0 0 3px var(--field-focus-halo);
 }
 
 .field--search {
@@ -1648,7 +1654,7 @@ button {
 .chip.is-active {
   background: var(--surface-strong);
   color: var(--text);
-  box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.6), inset 0 0 0 1px var(--border);
+  box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.6), inset 0 0 0 1.5px var(--accent-2);
 }
 
 .repo-status {
@@ -2639,7 +2645,7 @@ button {
   }
 
   .field--select {
-    flex: 1 1 calc(50% - 5px);
+    flex: 1 1 160px;
     min-width: 0;
   }
 
