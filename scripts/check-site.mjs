@@ -219,15 +219,31 @@ check('canonical, Open Graph and Twitter metadata', () => {
   }
 });
 
-check('Person JSON-LD parses and keeps identity fields', () => {
-  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  if (!m) throw new Error('JSON-LD block missing');
-  const data = JSON.parse(m[1]);
-  if (data['@type'] !== 'Person') throw new Error('@type is not Person');
-  if (data.name !== 'Likith Gowda') throw new Error('unexpected name');
-  if (data.url !== 'https://likith007.github.io/') throw new Error('unexpected url');
-  if (data.image !== 'https://likith007.github.io/avatar.jpg') throw new Error('unexpected image');
-  if (!Array.isArray(data.sameAs) || !data.sameAs.includes('https://github.com/likith007')) throw new Error('missing sameAs');
+check('JSON-LD parses and describes Person, WebSite and WebPage', () => {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  if (blocks.length !== 1) throw new Error(`expected 1 JSON-LD block, found ${blocks.length}`);
+  const data = JSON.parse(blocks[0][1]);
+  if (data['@context'] !== 'https://schema.org') throw new Error('unexpected @context');
+  const nodes = Array.isArray(data['@graph']) ? data['@graph'] : [];
+  const find = (type) => nodes.find((node) => node['@type'] === type || (Array.isArray(node['@type']) && node['@type'].includes(type)));
+  const person = find('Person');
+  if (!person) throw new Error('Person node missing');
+  if (person.name !== 'Likith Gowda') throw new Error('unexpected name');
+  if (person.url !== 'https://likith007.github.io/') throw new Error('unexpected url');
+  if (person.image !== 'https://likith007.github.io/avatar.jpg') throw new Error('unexpected image');
+  if (!Array.isArray(person.sameAs) || !person.sameAs.includes('https://github.com/likith007')) throw new Error('missing sameAs');
+  const website = find('WebSite');
+  if (!website || website.url !== 'https://likith007.github.io/') throw new Error('WebSite node missing or wrong url');
+  const webpage = find('WebPage');
+  if (!webpage || webpage.url !== 'https://likith007.github.io/') throw new Error('WebPage node missing or wrong url');
+  if (webpage.mainEntity?.['@id'] !== person['@id']) throw new Error('WebPage mainEntity does not reference Person');
+  for (const node of nodes) {
+    const serialized = JSON.stringify(node);
+    if (/https?:\/\/(www\.)?github\.io/.test(serialized)) throw new Error('bare github.io URL in JSON-LD');
+    for (const url of serialized.match(/https?:\/\/[^"\\]+/g) || []) {
+      if (!url.startsWith('https://')) throw new Error(`non-https URL in JSON-LD: ${url}`);
+    }
+  }
 });
 
 /* -------------------------------------------------- preserved GitHub files */
@@ -236,9 +252,16 @@ check('Google verification, robots, sitemap, avatar and .nojekyll preserved', ()
   const verification = read('googlef0399ebb3585c545.html').trim();
   if (verification !== 'google-site-verification: googlef0399ebb3585c545.html') throw new Error('verification file changed');
   const robots = read('robots.txt');
-  if (!/Sitemap:\s*https:\/\/likith007\.github\.io\/sitemap\.xml/.test(robots)) throw new Error('robots.txt sitemap missing');
+  if (!/^User-agent: \*$/m.test(robots) || !/^Allow: \/$/m.test(robots)) throw new Error('robots.txt must allow all crawlers');
+  if (/^Disallow:\s*\//m.test(robots)) throw new Error('robots.txt blocks crawling');
+  const sitemaps = [...robots.matchAll(/^Sitemap:\s*(\S+)$/gm)].map((m) => m[1]);
+  if (!sitemaps.includes('https://likith007.github.io/sitemap.xml')) throw new Error('robots.txt root sitemap missing');
+  if (!sitemaps.includes('https://likith007.github.io/volt-autoscan/sitemap.xml')) throw new Error('robots.txt project sitemap missing');
   const sitemap = read('sitemap.xml');
-  if (!sitemap.includes('<loc>https://likith007.github.io/</loc>')) throw new Error('sitemap URL missing');
+  if (!sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')) throw new Error('sitemap namespace invalid');
+  if (/https?:\/\/(www\.)?github\.io\b/.test(sitemap)) throw new Error('sitemap contains bare github.io host');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (locs.join(',') !== 'https://likith007.github.io/,https://likith007.github.io/volt-autoscan/') throw new Error(`unexpected sitemap URLs: ${locs.join(', ')}`);
   if (!fileExists('avatar.jpg') || statSync(path.join(ROOT, 'avatar.jpg')).size < 100_000) throw new Error('root avatar.jpg missing or shrunk');
   if (!fileExists('.nojekyll')) throw new Error('.nojekyll missing');
   if (fileExists('CNAME')) throw new Error('unexpected CNAME');

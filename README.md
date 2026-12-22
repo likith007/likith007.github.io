@@ -30,7 +30,8 @@ that powers the repository explorer.
   trap and Escape support, visible focus rings, `aria-expanded` / `aria-pressed` / `aria-current`
   / live status text, and full `prefers-reduced-motion` handling.
 - **SEO** — canonical URL, Open Graph and Twitter (`summary_large_image`) metadata with a
-  generated 1200×630 cover image, `Person` JSON-LD, `robots.txt`, `sitemap.xml`, web manifest,
+  generated 1200×630 cover image, `Person` + `WebSite` + `WebPage` JSON-LD graph, `robots.txt`
+  pointing at both sitemaps, `sitemap.xml` (homepage and `/volt-autoscan/`), web manifest,
   favicons and the original Google site-verification file.
 
 ## Structure
@@ -52,7 +53,7 @@ that powers the repository explorer.
 ├── avatar.jpg                  # Original full-resolution portrait (kept at the site root)
 ├── favicon.svg / favicon.ico / favicon-32.png / apple-touch-icon.png
 ├── googlef0399ebb3585c545.html # Google Search Console verification (untouched)
-├── robots.txt, sitemap.xml     # Unchanged
+├── robots.txt, sitemap.xml     # Crawl rules + sitemap (homepage and /volt-autoscan/)
 └── .nojekyll                   # Serve files as-is on GitHub Pages
 ```
 
@@ -70,13 +71,14 @@ python3 -m http.server 8080
 Requires Node.js 18+ (tested on Node 24). No dependencies to install.
 
 ```bash
-npm test        # 59 unit + static site tests (node --test)
-npm run check   # 17-check static audit: assets, metadata, links, icons, preserved files
+npm test        # 61 unit + static site tests (node --test)
+npm run check   # 17-check static audit: assets, metadata, schema, links, icons, preserved files
 ```
 
 The static audit verifies, among other things, that every local asset reference resolves, every
 `target="_blank"` link carries `rel="noopener noreferrer"`, ids are unique, in-page anchors
-resolve, the OG cover is exactly 1200×630, fonts are real WOFF2 files, and the Google
+resolve, the OG cover is exactly 1200×630, fonts are real WOFF2 files, JSON-LD parses with no
+bare `github.io` host, robots.txt allows crawling and lists both sitemaps, and the Google
 verification file, `robots.txt`, `sitemap.xml` and root `avatar.jpg` are intact.
 
 ## Repository explorer behaviour

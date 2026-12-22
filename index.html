@@ -6,7 +6,7 @@
   <title>Likith Gowda — Android Developer &amp; Open-Source Builder</title>
   <meta name="description" content="Likith Gowda (likith007) — Android developer building privacy-first Xposed/LSPosed modules, OBD-II automotive diagnostics and local-first Kotlin apps.">
   <meta name="author" content="Likith Gowda">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#04070f">
   <link rel="canonical" href="https://likith007.github.io/">
@@ -57,15 +57,47 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Likith Gowda",
-    "alternateName": "likith007",
-    "url": "https://likith007.github.io/",
-    "image": "https://likith007.github.io/avatar.jpg",
-    "jobTitle": "Android Developer",
-    "description": "Android developer building privacy-first Xposed/LSPosed modules, OBD-II automotive telemetry and local-first Kotlin apps.",
-    "sameAs": ["https://github.com/likith007"],
-    "knowsAbout": ["Android development", "Kotlin", "Jetpack Compose", "Xposed/LSPosed", "OBD-II diagnostics", "Automotive software"]
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://likith007.github.io/#person",
+        "name": "Likith Gowda",
+        "alternateName": "likith007",
+        "url": "https://likith007.github.io/",
+        "image": "https://likith007.github.io/avatar.jpg",
+        "jobTitle": "Android Developer",
+        "description": "Android developer building privacy-first Xposed/LSPosed modules, OBD-II automotive telemetry and local-first Kotlin apps.",
+        "sameAs": ["https://github.com/likith007"],
+        "knowsAbout": ["Android development", "Kotlin", "Jetpack Compose", "Xposed/LSPosed", "OBD-II diagnostics", "Automotive software"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://likith007.github.io/#website",
+        "url": "https://likith007.github.io/",
+        "name": "Likith Gowda — Android Developer",
+        "description": "Portfolio of Likith Gowda (likith007), an Android developer building privacy-first Xposed/LSPosed modules, OBD-II automotive diagnostics and local-first Kotlin apps.",
+        "inLanguage": "en",
+        "author": { "@id": "https://likith007.github.io/#person" },
+        "publisher": { "@id": "https://likith007.github.io/#person" }
+      },
+      {
+        "@type": ["ProfilePage", "WebPage"],
+        "@id": "https://likith007.github.io/#webpage",
+        "url": "https://likith007.github.io/",
+        "name": "Likith Gowda — Android Developer & Open-Source Builder",
+        "description": "Likith Gowda (likith007) — Android developer building privacy-first Xposed/LSPosed modules, OBD-II automotive diagnostics and local-first Kotlin apps.",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://likith007.github.io/#website" },
+        "about": { "@id": "https://likith007.github.io/#person" },
+        "mainEntity": { "@id": "https://likith007.github.io/#person" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://likith007.github.io/assets/img/og-cover.jpg",
+          "width": 1200,
+          "height": 630
+        }
+      }
+    ]
   }
   </script>
 </head>

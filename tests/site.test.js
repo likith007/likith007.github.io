@@ -195,17 +195,77 @@ test('all inline SVGs are hidden from assistive technology', () => {
   }
 });
 
-test('Person JSON-LD is valid and preserves the core identity fields', () => {
-  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  assert.ok(m, 'JSON-LD block missing');
-  const data = JSON.parse(m[1]);
+test('JSON-LD graph is valid and describes Person, WebSite and WebPage', () => {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1, 'expected exactly one JSON-LD block');
+  const data = JSON.parse(blocks[0][1]);
   assert.equal(data['@context'], 'https://schema.org');
-  assert.equal(data['@type'], 'Person');
-  assert.equal(data.name, 'Likith Gowda');
-  assert.equal(data.url, 'https://likith007.github.io/');
-  assert.equal(data.image, 'https://likith007.github.io/avatar.jpg');
-  assert.deepEqual(data.sameAs, ['https://github.com/likith007']);
-  assert.ok(Array.isArray(data.knowsAbout) && data.knowsAbout.length > 0);
+  assert.ok(Array.isArray(data['@graph']), 'expected a @graph of schema nodes');
+  const nodes = data['@graph'];
+  const byType = (type) => nodes.find((node) => node['@type'] === type || (Array.isArray(node['@type']) && node['@type'].includes(type)));
+  const person = byType('Person');
+  assert.ok(person, 'Person node missing');
+  assert.equal(person['@id'], 'https://likith007.github.io/#person');
+  assert.equal(person.name, 'Likith Gowda');
+  assert.equal(person.alternateName, 'likith007');
+  assert.equal(person.url, 'https://likith007.github.io/');
+  assert.equal(person.image, 'https://likith007.github.io/avatar.jpg');
+  assert.deepEqual(person.sameAs, ['https://github.com/likith007']);
+  assert.ok(Array.isArray(person.knowsAbout) && person.knowsAbout.length > 0);
+  const website = byType('WebSite');
+  assert.ok(website, 'WebSite node missing');
+  assert.equal(website.url, 'https://likith007.github.io/');
+  assert.equal(website.inLanguage, 'en');
+  assert.equal(website.author['@id'], person['@id']);
+  const webpage = byType('WebPage');
+  assert.ok(webpage, 'WebPage node missing');
+  assert.equal(webpage.url, 'https://likith007.github.io/');
+  assert.equal(webpage.isPartOf['@id'], website['@id']);
+  assert.equal(webpage.about['@id'], person['@id']);
+  assert.equal(webpage.mainEntity['@id'], person['@id']);
+  assert.equal(webpage.primaryImageOfPage.url, 'https://likith007.github.io/assets/img/og-cover.jpg');
+  for (const node of nodes) {
+    const serialized = JSON.stringify(node);
+    assert.ok(!/https?:\/\/(www\.)?github\.io/.test(serialized), 'bare github.io URL in JSON-LD');
+    for (const url of serialized.match(/https?:\/\/[^"\\]+/g) || []) {
+      assert.ok(url.startsWith('https://'), `non-https URL in JSON-LD: ${url}`);
+    }
+  }
+});
+
+test('robots meta allows indexing and robots.txt advertises both sitemaps', () => {
+  const robotsMeta = html.match(/<meta name="robots" content="([^"]+)">/);
+  assert.ok(robotsMeta, 'robots meta tag missing');
+  assert.match(robotsMeta[1], /\bindex\b/);
+  assert.match(robotsMeta[1], /\bfollow\b/);
+  assert.doesNotMatch(robotsMeta[1], /noindex|nofollow/);
+  assert.equal((html.match(/name="robots"/g) || []).length, 1);
+  const robots = read('robots.txt');
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.doesNotMatch(robots, /^Disallow:\s*\//m);
+  const sitemaps = [...robots.matchAll(/^Sitemap:\s*(\S+)$/gm)].map((m) => m[1]);
+  assert.ok(sitemaps.includes('https://likith007.github.io/sitemap.xml'));
+  assert.ok(sitemaps.includes('https://likith007.github.io/volt-autoscan/sitemap.xml'));
+});
+
+test('sitemap.xml uses the sitemaps.org namespace and lists only canonical https URLs', () => {
+  const sitemap = read('sitemap.xml');
+  assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.doesNotMatch(sitemap, /https?:\/\/(www\.)?github\.io\b/);
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(locs, [
+    'https://likith007.github.io/',
+    'https://likith007.github.io/volt-autoscan/',
+  ]);
+  for (const loc of locs) {
+    assert.ok(loc.startsWith('https://likith007.github.io/'), `unexpected sitemap host: ${loc}`);
+  }
+  const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+  assert.equal(lastmods.length, locs.length);
+  for (const date of lastmods) {
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+  }
 });
 
 test('theme bootstrap runs before first paint and defaults to dark', () => {
